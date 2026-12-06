@@ -1,8 +1,11 @@
-# Plataforma de Gestão Hospitalar Veterinária - HVU/UEMA
+# Compiler project for Portugol
 
 ## 🎯 Sobre o projeto
 
-
+O projeto consiste na aplicação dos fundamentos teóricos e práticos das fases de Análise e Síntese 
+para projetar e implementar um Compilador (Transpilador) de Portugol. A ferramenta desenvolvida deverá ler um 
+arquivo de código-fonte estruturado em Portugol, validar sua corretude léxica, sintática e semântica, e traduzi-lo 
+(gerar código-alvo) para a linguagem C.
 
 ## 📁 Estrutura do repositório
 
