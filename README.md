@@ -66,11 +66,11 @@ Clone o repositório e entre na pasta:
 ```bash
 git clone https://github.com/pv-Chagas/uema-portugol-compiler-project.git
 cd uema-portugol-compiler-project
-
+```
 
 Execute cada etapa a partir da raiz do projeto:
 
-bash
+```bash
 # Exibe os tokens reconhecidos
 python -m src.lexer.lexicon_analyser examples/calcula_media_turma.alg
 
