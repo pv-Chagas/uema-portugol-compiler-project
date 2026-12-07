@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT_DIR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT_DIR))
 
-from src.parser.ast_nodes import NodeVisitor, PortugolType as P, Expression, print_tree
+from src.parser.ast_nodes import NodeVisitor, PortugolType as P, Expression, format_tree
 from src.errors import SemanticError, SyntacticError
 from src.semantic.symbol_table import SymbolTable
 from src.lexer.token_types import TokenType as T, OPERATORS, KEYWORDS
@@ -252,7 +252,7 @@ def main():
     print(analyzer.symbols.print_table())
     if show_tree:
         print("\nÁrvore sintática anotada:")
-        print(print_tree(programa))
+        print(format_tree(programa))
 
 
 if __name__ == "__main__":

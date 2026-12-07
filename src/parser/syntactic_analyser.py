@@ -15,7 +15,7 @@ from src.lexer.token_types import TokenType as T, KEYWORDS, OPERATORS, DELIMITER
 
 from src.parser.ast_nodes import (
     PortugolType, Program, VarDeclaration, Assign, Read, Write, If, While, For,
-    Literal, Identifier, UnaryOp, BinaryOp, print_tree,
+    Literal, Identifier, UnaryOp, BinaryOp, format_tree,
 )
 
 # Mapeamento dos tipos
@@ -318,7 +318,7 @@ def main():
         print(err, file=sys.stderr)
         sys.exit(1)
 
-    print(print_tree(programa))
+    print(format_tree(programa))
 
 if __name__ == "__main__":
     main()
