@@ -1,25 +1,33 @@
 """
-lexer.py - Analisador léxico do Portugol.
+lexicon_analyser.py - Analisador léxico do Portugol.
 
 Transforma o texto-fonte em uma lista de Token. Erros léxicos NÃO interrompem
 a análise: são acumulados em Lexer.errors (com linha e coluna) e o lexer
 continua, para reportar o maior número possível de erros de uma só vez.
 """
 
-from errors import LexicalError
-from ignorable import skip_ignorable, advance_position
-from patterns import (
-    IDENT_RE, REAL_RE, INT_RE, STRING_RE, MALFORMED_NUMBER_RE,
-    ESCAPES, classify_word,
-)
-from token_class import Token
-from token_types import TokenType, OPERATORS, OPERATORS_BY_LENGTH, DELIMITERS
-
 import sys
 from pathlib import Path
 
+# (REDUNDANTE) Retona a pasta raiz do projeto, caso não execute via terminal
+ROOT_DIR = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT_DIR))
+
+from src.errors import LexicalError
+from src.lexer.ignorable import skip_ignorable, advance_position
+from src.lexer.patterns import (
+    IDENT_RE, REAL_RE, INT_RE, STRING_RE, MALFORMED_NUMBER_RE,
+    ESCAPES, classify_word,
+)
+from src.lexer.token_class import Token
+from src.lexer.token_types import TokenType, OPERATORS, OPERATORS_BY_LENGTH, DELIMITERS
+
 DIGITS = "0123456789"
 
+
+# ----------------------------------------------------------------------
+# Construção do Analisador Léxico
+# ----------------------------------------------------------------------
 
 class Lexer:
     def __init__(self, source: str):
@@ -168,7 +176,8 @@ class Lexer:
 # ----------------------------------------------------------------------
 
 def main():
-    padrao = Path(__file__).parent.parent.parent / "examples" / "calcula_media_turma.alg"
+
+    padrao = Path(__file__).parent.parent.parent / "examples" / "erro_lexico.alg"
     caminho = Path(sys.argv[1]) if len(sys.argv) > 1 else padrao
 
     try:

@@ -6,7 +6,7 @@ palavra reservada ou identificador.
 """
 
 import re
-from token_types import KEYWORDS, TokenType
+from src.lexer.token_types import KEYWORDS, TokenType
 
 
 # ---------------------------------------------------------------------------
@@ -22,13 +22,13 @@ from token_types import KEYWORDS, TokenType
 # ---------------------------------------------------------------------------
 
 IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
-REAL_RE = re.compile(r"\d+\.\d+")
-INT_RE = re.compile(r"\d+")
+REAL_RE = re.compile(r"[0-9]+\.[0-9]+")
+INT_RE = re.compile(r"[0-9]+")
 STRING_RE = re.compile(r'"(?:[^"\\\n]|\\.)*"')
 
 # Número colado em letras/underscore: 2abc, 3.5x, 10_a  -> erro léxico
 # ("identificador malformado": identificador não pode começar com dígito)
-MALFORMED_NUMBER_RE = re.compile(r"\d+(?:\.\d+)?[A-Za-z_][A-Za-z0-9_]*")
+MALFORMED_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?[A-Za-z_][A-Za-z0-9_]*")
 
 # Sequências de escape aceitas dentro de texto
 ESCAPES = {'"': '"', "\\": "\\", "n": "\n", "t": "\t"}

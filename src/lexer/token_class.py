@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from token_types import TokenType
+from src.lexer.token_types import TokenType
 
 # =======================================================
 # TOKEN

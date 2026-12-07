@@ -4,8 +4,8 @@ ignorable.py - Descarta espaços em branco e comentários, mantendo linha/coluna
 O Lexer chama skip_ignorable() antes de ler cada token.
 """
 
-from errors import LexicalError
-from patterns import WHITESPACE_RE, LINE_COMMENT_RE, BLOCK_COMMENT_RE
+from src.errors import LexicalError
+from src.lexer.patterns import WHITESPACE_RE, LINE_COMMENT_RE, BLOCK_COMMENT_RE
 
 
 # Calcula (linha, coluna) depois de consumir `text`.

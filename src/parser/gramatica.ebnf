@@ -1,0 +1,120 @@
+(* ======================================================================
+   GRAMÁTICA DO PORTUGOL - notação EBNF (ISO/IEC 14977)
+
+   Quádrupla: G = (V, T, P, S)
+
+   V = { programa, declaracoes, declaracao, lista_ident, tipo, bloco,
+         comando, atribuicao, leitura, escrita, condicional,
+         repeticao_enquanto, repeticao_para, expressao, expr_ou, expr_e,
+         expr_nao, expr_rel, op_rel, expr_arit, termo, fator }
+
+   T = { palavras reservadas, operadores e delimitadores entre aspas nas
+         regras abaixo, mais as classes léxicas: identificador, inteiro,
+         real e texto }
+
+   P = regras de produção desta página
+
+   S = programa
+
+   Convenções ISO 14977:
+     =  definição     ,  concatenação     |  alternativa     ;  fim de regra
+     [ ] zero ou um     { } zero ou mais    ( ) agrupamento    "..." terminal
+   ====================================================================== *)
+
+
+(* ----------------------------- ESTRUTURA ---------------------------- *)
+
+programa    = "algoritmo" , texto ,
+              [ declaracoes ] ,
+              "inicio" , bloco , "fimalgoritmo" ;
+
+declaracoes = "var" , declaracao , { declaracao } ;
+
+declaracao  = lista_ident , ":" , tipo ;
+
+lista_ident = identificador , { "," , identificador } ;
+
+tipo        = "inteiro" | "real" | "caractere" | "literal" | "logico" ;
+
+
+(* ----------------------------- COMANDOS ----------------------------- *)
+
+bloco       = { comando } ;
+
+comando     = atribuicao
+            | leitura
+            | escrita
+            | condicional
+            | repeticao_enquanto
+            | repeticao_para ;
+
+atribuicao  = identificador , ( "<-" | "=" ) , expressao ;
+
+leitura     = "leia" , "(" , identificador , ")" ;
+
+escrita     = "escreva" , "(" , expressao , { "," , expressao } , ")" ;
+
+condicional = "se" , expressao , "entao" , bloco ,
+              [ "senao" , bloco ] ,
+              "fimse" ;
+
+repeticao_enquanto
+            = "enquanto" , expressao , "faca" , bloco , "fimenquanto" ;
+
+repeticao_para
+            = "para" , identificador , "de" , expressao ,
+              "ate" , expressao , "faca" , bloco , "fimpara" ;
+
+
+(* ---------------------------- EXPRESSÕES -----------------------------
+   Uma regra por nível de precedência (da MENOR para a MAIOR):
+     ou  <  e  <  nao  <  relacionais  <  + -  <  * /  <  unário
+   ---------------------------------------------------------------------- *)
+
+expressao   = expr_ou ;
+
+expr_ou     = expr_e , { "ou" , expr_e } ;
+
+expr_e      = expr_nao , { "e" , expr_nao } ;
+
+expr_nao    = "nao" , expr_nao
+            | expr_rel ;
+
+expr_rel    = expr_arit , [ op_rel , expr_arit ] ;
+
+op_rel      = ">" | "<" | ">=" | "<=" | "==" | "!=" ;
+
+expr_arit   = termo , { ( "+" | "-" ) , termo } ;
+
+termo       = fator , { ( "*" | "/" ) , fator } ;
+
+fator       = ( "+" | "-" ) , fator
+            | inteiro
+            | real
+            | texto
+            | "verdadeiro"
+            | "falso"
+            | identificador
+            | "(" , expressao , ")" ;
+
+
+(* ======================= PARTE LÉXICA (para o artigo) =================
+   Estas regras são implementadas pelo analisador léxico (patterns.py).
+   O parser as enxerga como tokens: IDENT, INT_LIT, REAL_LIT, STRING_LIT.
+   ====================================================================== *)
+
+identificador = ( letra | "_" ) , { letra | digito | "_" } ;
+inteiro       = digito , { digito } ;
+real          = digito , { digito } , "." , digito , { digito } ;
+texto         = '"' , { caractere_texto | escape } , '"' ;
+
+letra         = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I" | "J"
+              | "K" | "L" | "M" | "N" | "O" | "P" | "Q" | "R" | "S" | "T"
+              | "U" | "V" | "W" | "X" | "Y" | "Z"
+              | "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j"
+              | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t"
+              | "u" | "v" | "w" | "x" | "y" | "z" ;
+digito        = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+
+escape        = "\" , ( '"' | "\" | "n" | "t" ) ;
+caractere_texto = ? qualquer caractere exceto aspas duplas, barra invertida e quebra de linha ? ;
