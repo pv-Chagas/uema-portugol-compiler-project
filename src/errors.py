@@ -39,3 +39,11 @@ class SemanticError(CompilerError):
     """
 
     kind = "Erro semântico"
+
+class CodeGenerationError(CompilerError):
+    """
+    Violação de regra de contexto: variável não declarada, declaração
+    duplicada, tipos incompatíveis...
+    """
+
+    kind = "Erro de geração"
