@@ -20,7 +20,7 @@ src/
 ├── main.py                    # ponto de integração planejado
 ├── lexer/                     # tokens e análise léxica
 ├── parser/                    # gramática, AST e análise sintática
-└── semantic/                  # análise semântica e tabela de símbolos
+├── semantic/                  # análise semântica e tabela de símbolos
 └── codegen/                   # geração do código-alvo em C
 
 examples/                      # programas de exemplo e casos de erro
