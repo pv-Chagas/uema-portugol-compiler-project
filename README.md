@@ -20,7 +20,8 @@ src/
 ├── main.py                    # ponto de integração planejado
 ├── lexer/                     # tokens e análise léxica
 ├── parser/                    # gramática, AST e análise sintática
-└── semantic/                  # análise semântica e tabela de símbolos
+├── semantic/                  # análise semântica e tabela de símbolos
+└── codegen/                   # geração do código-alvo em C
 
 examples/                      # programas de exemplo e casos de erro
 tests/                         # estrutura reservada para testes
@@ -50,7 +51,7 @@ Arquivo Portugol
  Análise semântica ──► tabela de símbolos e validações
       │
       ▼
- Geração de código C ──► planejada / em desenvolvimento
+ Geração de código C ──► código-alvo em C
 ```
 
 ## 🧰 Requisitos
@@ -82,6 +83,9 @@ python -m src.semantic.semantic_analyser examples/calcula_media_turma.alg
 
 # Também exibe a AST na saída da análise semântica
 python -m src.semantic.semantic_analyser examples/calcula_media_turma.alg --tree
+
+# Gera o código-alvo em C em uma pasta dedicada (result/)
+python -m src.main
 ```
 
 No Windows, os mesmos comandos funcionam no PowerShell; se necessário, substitua python por py.

@@ -27,5 +27,5 @@ inicio
             escreva("Reprovado com media: ")
             escreva(media)
         fimse
-    fimpara // Nota: substitua por 'fimpara' se usar o laço 'para' acima
+    fimpara
 fimalgoritmo

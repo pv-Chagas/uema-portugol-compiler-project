@@ -39,3 +39,4 @@ class SemanticError(CompilerError):
     """
 
     kind = "Erro semântico"
+    
