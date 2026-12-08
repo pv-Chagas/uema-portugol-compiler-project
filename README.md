@@ -1,4 +1,4 @@
-# Compiler project for Portugol
+# Compilador de Portugol
 
 ## 🎯 Sobre o projeto
 
@@ -17,15 +17,16 @@ O material da disciplina está em [`docs/Projeto_3a_Nota_Compiladores_UEMA.pdf`]
 ```text
 src/
 ├── errors.py                  # erros do compilador
-├── main.py                    # ponto de integração planejado
+├── main.py                    # integração das etapas e geração dos arquivos C
 ├── lexer/                     # tokens e análise léxica
 ├── parser/                    # gramática, AST e análise sintática
 ├── semantic/                  # análise semântica e tabela de símbolos
 └── codegen/                   # geração do código-alvo em C
 
 examples/                      # programas de exemplo e casos de erro
-tests/                         # estrutura reservada para testes
+tests/                         # testes automatizados das etapas do compilador
 docs/                          # material e orientações do projeto
+result/                        # arquivos C gerados (criada ao executar src.main)
 ```
 
 ## ✨ O que já funciona
@@ -33,6 +34,7 @@ docs/                          # material e orientações do projeto
 - *Lexer:* reconhece palavras reservadas, identificadores, números, textos, operadores e delimitadores. Ignora espaços e comentários // e /* ... */.
 - *Parser:* valida a estrutura do programa e constrói uma árvore sintática abstrata (AST).
 - *Analisador semântico:* detecta variáveis não declaradas, declarações duplicadas e incompatibilidades de tipos; também valida condições e expressões.
+- *Gerador de código:* traduz programas válidos para C, incluindo atribuições, entrada/saída, expressões e estruturas de controle.
 - *Diagnósticos:* erros léxicos, sintáticos e semânticos incluem posição no código-fonte.
 - *Exemplos:* programas válidos e exemplos com erros para experimentar cada etapa.
 
@@ -57,7 +59,8 @@ Arquivo Portugol
 ## 🧰 Requisitos
 
 - Python *3.10 ou superior*
-- Nenhuma dependência externa é necessária no momento. O arquivo requirements.txt está vazio.
+- O compilador usa apenas a biblioteca padrão do Python; `requirements.txt` está vazio.
+- Os testes de integração do código C usam `gcc`, `cc` ou `clang` quando algum deles está disponível. Sem um compilador C, esses testes são ignorados.
 
 
 ## 🚀 Como rodar o projeto
@@ -84,19 +87,22 @@ python -m src.semantic.semantic_analyser examples/calcula_media_turma.alg
 # Também exibe a AST na saída da análise semântica
 python -m src.semantic.semantic_analyser examples/calcula_media_turma.alg --tree
 
-# Gera o código-alvo em C em uma pasta dedicada (result/)
+# Analisa todos os exemplos e grava o C dos válidos em result/
 python -m src.main
+
+# Executa os testes automatizados
+python -m unittest discover -s tests -v
 ```
 
 No Windows, os mesmos comandos funcionam no PowerShell; se necessário, substitua python por py.
 
-> *Estado do projeto:* as etapas podem ser executadas separadamente. A geração de C e o comando integrado src/main.py ainda não estão prontos; portanto, não há executável ou arquivo C gerado pelo compilador neste momento.
+O comando integrado cria a pasta `result/` se ela ainda não existir. Ele processa todos os arquivos `.alg` de `examples/`, grava um arquivo `.c` para cada programa válido e informa erros para os exemplos inválidos. O compilador gera código-fonte C; a compilação desse código em um executável deve ser feita separadamente com um compilador C.
 
 ## 📚 Elementos da linguagem reconhecidos
 
 | Categoria | Elementos |
 |---|---|
-| Tipos primitivos | inteiro, real, caractere (texto) e logico |
+| Tipos primitivos | inteiro, real, caractere (texto; `literal` também é aceito) e logico |
 | Comandos | atribuição (<- ou =), leia, escreva |
 | Controle de fluxo | se / senao / fimse, enquanto / fimenquanto, para / fimpara |
 | Operadores aritméticos | +, -, *, / e sinais unários |
@@ -111,8 +117,7 @@ Este é um projeto acadêmico em evolução, não uma implementação completa d
 
 * **Vetores:** não há suporte para declarar, indexar ou analisar vetores. A gramática e o analisador semântico trabalham com variáveis escalares.
 * **Funções e procedimentos:** não há sintaxe ou análise para declarar, chamar ou validar funções/procedimentos, parâmetros ou valores de retorno.
-* **Geração de código:** a tradução para C ainda não está implementada/integrada; por enquanto, o projeto analisa o programa e pode exibir sua AST e tabela de símbolos.
-* **Testes automatizados:** os arquivos em `tests/` ainda são espaços reservados; cobertura automatizada está pendente.
+* **Cobertura de testes:** há testes para lexer, parser, análise semântica/tabela de símbolos e geração de código; outras funcionalidades ainda podem precisar de testes adicionais.
 
 ## 👥 Colaboradores
 

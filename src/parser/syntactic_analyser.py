@@ -5,10 +5,6 @@ syntactic_analyser.py - Analisador sintático do Portugol (descendente recursivo
 import sys
 from pathlib import Path
 
-# (REDUNDANTE) Retona a pasta raiz do projeto, caso não execute via terminal
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR))
-
 from src.errors import SyntacticError
 from src.lexer.token_class import Token
 from src.lexer.token_types import TokenType as T, KEYWORDS, OPERATORS, DELIMITERS

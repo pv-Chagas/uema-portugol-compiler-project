@@ -71,7 +71,7 @@ class SymbolTable:
 
 
     # -------- IMPRIMIR A TABELA --------
-    def print_table(self) -> str:
+    def format_table(self) -> str:
         
         rows = [("Nome", "Tipo", "Escopo", "Linha")]
         rows += [(s.name, s.type.value, s.scope, str(s.line)) for s in self.symbols()]

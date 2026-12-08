@@ -7,7 +7,7 @@ Duas camadas:
      executa com uma entrada e confere a saída. São pulados se não houver
      compilador C instalado.
 
-Executar:  python -m unittest -v test_codegen
+Executar:  python -m unittest -v tests.test_codegen
 """
 
 import shutil

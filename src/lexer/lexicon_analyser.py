@@ -9,10 +9,6 @@ continua, para reportar o maior número possível de erros de uma só vez.
 import sys
 from pathlib import Path
 
-# (REDUNDANTE) Retona a pasta raiz do projeto, caso não execute via terminal
-ROOT_DIR = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT_DIR))
-
 from src.errors import LexicalError
 from src.lexer.ignorable import skip_ignorable, advance_position
 from src.lexer.patterns import (

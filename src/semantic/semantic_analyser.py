@@ -249,7 +249,7 @@ def main():
 
     print("Análise semântica concluída sem erros.\n")
     print("Tabela de símbolos:")
-    print(analyzer.symbols.print_table())
+    print(analyzer.symbols.format_table())
     if show_tree:
         print("\nÁrvore sintática anotada:")
         print(format_tree(programa))
